@@ -39,7 +39,7 @@ let canvas =
 If we want to reference things based on the page size we can get the working height and width.
 > Remember, the working height and working width are the sizes of the page excluding the margin
 
-```
+```fsharp
 let height = Canvas.workingHeight canvas  // 8.3in - 1in = 7.3in
 let width = Canvas.workingWidth canvas    // 11.7in - 1in = 10.7in
 ```
