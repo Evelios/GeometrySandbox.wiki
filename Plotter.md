@@ -13,6 +13,18 @@ These are the base types of the pen plotter system.
 
 ![Pen Plotter Diagram drawio (3)](https://github.com/Evelios/GeometrySandbox/assets/12739352/c5b24751-c9f7-4edf-b93c-f339ba0400db)
 
+# Canvas
+
+The `Canvas` is the piece of paper that you want to draw or render the generative artwork to. When drawing on the page, we generally want to leave a margin on the edge of the page from what we are drawing. Setting a buffer of about 1 inch around the edge of the page gives some wiggle room for the plotter and us in setup as well as giving the artwork
+
+When working with the `Canvas` object, we have several important distinctions of where you are placing geometry on the canvas. To make it easier to work with when designing something new to draw. This can but removed as well if desired. In order to not have to keep track of this inset starting point, the margin for the page is set at the bottom left hand corner of the workable area. The workable area is the area within the page that doesn't include the outer margin. This allows us to work within entirely positive numbers in the normal cartesian (x-up, y-right) coordinate system. The distinction between the `Canvas.height` and the `Canvas.workingHeight` here is important. This allows us to dynamically work within only the area of the page that we are going to be drawing on.
+
+> Note: Drawing within the margin and outside of the page is not enforced! Geometries outside this area will still be added to the SVG image
+
+![Canvas Dimensions](https://github.com/Evelios/GeometrySandbox/assets/12739352/3c77ff5e-e640-47a3-a95a-4aaa39061405)
+
+
+
 # Rendering
 
 Rendering SVG graphics is done using the [SharpVG](https://github.com/ChrisNikkel/SharpVG) package.
