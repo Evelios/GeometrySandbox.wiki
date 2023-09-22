@@ -7,6 +7,8 @@ These are the base types of the pen plotter system.
     * `IGeometry`: The base type of all geometries using the [Math.Geometry](https://thomasgwaters.com/Math.Geometry/) library which create the path that the pen will print on the page. These paths are grouped by all the lines that will be drawn within the same pen path. That would be ones that are drawn with the same thickness and pen color
     * `Pen`: The pen contains the thickness and color of the pen that is being drawn to the page
 
+![Pen Plotter Diagram drawio (3)](https://github.com/Evelios/GeometrySandbox/assets/12739352/c5b24751-c9f7-4edf-b93c-f339ba0400db)
+
 # Rendering
 
 Rendering SVG graphics is done using the [SharpVG](https://github.com/ChrisNikkel/SharpVG) package.
