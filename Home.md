@@ -24,6 +24,22 @@ When working with the `Canvas` object, we have several important distinctions of
 ![Canvas Dimensions](https://github.com/Evelios/GeometrySandbox/assets/12739352/3c77ff5e-e640-47a3-a95a-4aaa39061405)
 
 
+# Coordinate Systems
+
+When drawing the elements on the canvas, it's important to think about the coordinate systems that are being used. Mathematically, we've been trained to think about the cartesian coordinate system where the y-axis goes from negative on the bottom and positive up top and the x-axis going from negative on the left and positive on the right. However, when working with Pixels, and when drawing on the screen, the y-axis is flipped. The origin point is also something that needs to be taken into account. For the cartesian system, you can choose where the origin is. Should it be in the center of the paper, or at the bottom left hand corner of the page so that all your values are positive? This is your decision to make, but when drawing the pixels on the screen, the origin is located at the top left corner of the screen. Therefore, with the origin at the top left, the x-axis increases to the right, and the y-axis increases as you go down the screen.
+
+Since it is easier to reason about things once you have a well defined coordinate system, it is important to define this translation and make sure to separate those two contexts. I find it easier to think in the cartesian space, and given that the size of the paper is also using the units of Meters instead of Pixels, we might as well make the full distinction between the two.
+
+```fsharp
+// Coordinate system used for the geometry generation
+type Cartesian = Cartesian
+// Coordinate system used for drawing to the screen
+type YAxisDown = YAxisDown
+
+// The important conversion of units and coordinate system to make our drawing renderable
+type CoordinateConversion = Drawing<Meters, Cartesian> -> Drawing<Pixels, YAxisDown>
+```
+
 # Creating A Plotter with Paths
 
 Boiling down a pen plotter print to the basics, we have some paths that we want to draw with a handful of different pens to a piece of paper. The first thing we can do after importing our library is to set up our canvas. Let's create an A4 page rotated in the Landscape orientation, and containing a 1 inch margin around the outside.
