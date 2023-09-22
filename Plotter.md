@@ -26,12 +26,24 @@ When working with the `Canvas` object, we have several important distinctions of
 
 # Creating A Plotter with Paths
 
+Boiling down a pen plotter print to the basics, we have some paths that we want to draw with a handful of different pens to a piece of paper. The first thing we can do after importing our library is to set up our canvas. Let's create an A4 page rotated in the Landscape orientation, and containing a 1 inch margin around the outside.
+
 ```fsharp
 open Plotter
 
-let canvas = Canvas.A4 Orientation.Landscape
-let height = Canvas.height canvas
-let width = Canvas.width canvas
+let canvas = 
+  Canvas.A4 Orientation.Landscape  // 8.3in wide by 11.7in height
+  |> Canvas.withMargin Length.inch
+```
+
+If we want to reference things based on the page size we can get the working height and width.
+> Remember, the working height and working width are the sizes of the page excluding the margin
+
+```
+let height = Canvas.workingHeight canvas  // 8.3in - 1in = 7.3in
+let width = Canvas.workingWidth canvas    // 11.7in - 1in = 10.7in
+```
+
 Every drawing is done with some sort of pen. This can be anything that you can put in your pen-plotter, but for all of them, the API is the same.
 
 open Math.Units
