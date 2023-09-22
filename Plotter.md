@@ -24,8 +24,63 @@ When working with the `Canvas` object, we have several important distinctions of
 ![Canvas Dimensions](https://github.com/Evelios/GeometrySandbox/assets/12739352/3c77ff5e-e640-47a3-a95a-4aaa39061405)
 
 
+# Creating A Plotter with Paths
 
-# Rendering
+```fsharp
+open Plotter
+
+let canvas = Canvas.A4 Orientation.Landscape
+let height = Canvas.height canvas
+let width = Canvas.width canvas
+Every drawing is done with some sort of pen. This can be anything that you can put in your pen-plotter, but for all of them, the API is the same.
+
+open Math.Units
+
+let red = 
+    Pen.create [
+        Pen.thickness (Length.millimeters 0.5)
+        Pen.color "#FF0000" ]
+    
+let green = 
+    Pen.create [
+        Pen.thickness (Length.millimeters 0.7)
+        Pen.color "#00FF00" ]
+    
+let blue = 
+    Pen.create [
+        Pen.thickness (Length.millimeters 0.3)
+        Pen.color "#0000FF" ]
+We then need to create the geometries that we want to draw to the canvas. I'm doing my shapes so that they are drawn in relation to the canvas width and height. If you are always going to use the fixed size canvas, you can use specific
+measurements for example if that process is easier for you.
+
+open Math.Geometry
+
+let circle = 
+    Circle2D.withRadius (height/4) (Point2D.xy (width/3) (height/3))
+    
+let square =
+    BoundingBox2D.from 
+        (Point2D.xy (width/2) (height/2))
+        (Point2D.xy (width*2/3) (height*2/3))
+        
+/// TODO: Fix this one        
+let triangle = 
+    Triangle2D.from
+        (Point2D.xy (width/2) (height/2))
+        (Point2D.xy (width/2) (height/2))
+        (Point2D.xy (width*2/3) (height*2/3))
+Once we have our canvas, pens, and geometries, then we can put them all together.
+
+let plotter = 
+    Plotter.create [
+        Layer.withPen red [ Plotter.circle circle ]
+        Layer.withPen green [ Plotter.boundingBox square ]
+        Layer.withPen blue [ Plotter.triangle triangle ]
+    ]
+```
+
+
+# Rendering A Pen Plotter
 
 Rendering SVG graphics is done using the [SharpVG](https://github.com/ChrisNikkel/SharpVG) package.
 
@@ -38,13 +93,4 @@ let fromPlotter (plotter: Plotter) : SharpVG.Svg
 This converts a Plotter object into a [SharpVG.SVG](https://github.com/ChrisNikkel/SharpVG) type that can be rendered on the web, desktop application, or saved to a file.
 
 
-```fsharp
-type Cartesian = Cartesian
-
-type SvgCoordinates = SvgCoordinates
-
-[<RequireQualifiedAccess>]
-type Orientation =
-    | Portrait
-    | Landscape
-```
+The starting point of all the drawings is the canvas. From the canvas, we can then reference the height and width which will help us to place our shapes on the page.
