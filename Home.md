@@ -42,6 +42,13 @@ type CoordinateConversion = Drawing<Meters, Cartesian> -> Drawing<Pixels, YAxisD
 
 ![Coordinate Systems](https://github.com/Evelios/GeometrySandbox/assets/12739352/35357b65-080c-4e97-8a14-08c4ef751bd4)
 
+There are two different coordinate conversions that take place after generating a pen plotter design.
+
+* Converting from `CartesianCoordinates` to `SvgCoordinates`, svg viewport coordinates
+* Converting from `CartesianCoordinates` to `PreviewCoordinates`, user preview coordinates
+
+![Rendering Coordinate Conversions](https://github.com/Evelios/GeometrySandbox/assets/12739352/8cfa12af-ce8c-4bff-9a7e-04b7c88180f5)
+
 
 # Creating A Plotter with Paths
 
