@@ -111,8 +111,8 @@ let triangle =
         (Point2D.xy (width/2) (height/2))
         (Point2D.xy (width/2) (height/2))
         (Point2D.xy (width*2/3) (height*2/3))
-Once we have our canvas, pens, and geometries, then we can put them all together.
 
+// Once we have our canvas, pens, and geometries, then we can put them all together.
 let plotter = 
     Plotter.create [
         Layer.withPen red [ Plotter.circle circle ]
